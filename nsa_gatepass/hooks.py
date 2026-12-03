@@ -14,24 +14,24 @@ app_license = "mit"
 # Option 1: If your app name is different
 # doc_events = {
 #     "Gate Pass": {
-#         "validate": "nsa_gatepass.gate_pass.gate_pass_deduction.calculate_total_hours"
+#         "validate": "nsa_gatepass.nsa_gatepass.gate_pass_deduction.calculate_total_hours"
 #     }
 # }
 doc_events = {
     "Gate Pass": {
-        "validate": "nsa_gatepass.gate_pass.gate_pass_deduction.calculate_total_hours",
+        "validate": "nsa_gatepass.nsa_gatepass.gate_pass_deduction.calculate_total_hours",
         "on_submit": [
-            "nsa_gatepass.gate_pass.gate_pass_deduction.on_submit",
-            "nsa_gatepass.gate_pass.gate_pass_deduction.sync_additional_salary",
-            "nsa_gatepass.gate_pass.gate_pass_deduction.reduce_less_duty_hours",
+            "nsa_gatepass.nsa_gatepass.gate_pass_deduction.on_submit",
+            "nsa_gatepass.nsa_gatepass.gate_pass_deduction.sync_additional_salary",
+            "nsa_gatepass.nsa_gatepass.gate_pass_deduction.reduce_less_duty_hours",
         ],
         "on_cancel": [
-            "nsa_gatepass.gate_pass.gate_pass_deduction.sync_additional_salary",
-            "nsa_gatepass.gate_pass.gate_pass_deduction.restore_less_duty_hours",
+            "nsa_gatepass.nsa_gatepass.gate_pass_deduction.sync_additional_salary",
+            "nsa_gatepass.nsa_gatepass.gate_pass_deduction.restore_less_duty_hours",
         ],
     },
     "Attendance": {
-        "on_submit": "nsa_gatepass.gate_pass.gate_pass_deduction.apply_gate_pass_to_attendance",
+        "on_submit": "nsa_gatepass.nsa_gatepass.gate_pass_deduction.apply_gate_pass_to_attendance",
     },
 }
 
@@ -45,7 +45,7 @@ doc_events = {
 # # Option 3: Try with full path from apps
 # doc_events = {
 #     "Gate Pass": {
-#         "validate": "nsa_gatepass.gate_pass.gate_pass_deduction.calculate_total_hours"
+#         "validate": "nsa_gatepass.nsa_gatepass.gate_pass_deduction.calculate_total_hours"
 #     }
 # }
 # required_apps = []

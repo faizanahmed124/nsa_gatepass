@@ -579,7 +579,7 @@ def apply_gate_pass_to_attendance(doc, method=None):
         for p in _ldh_gate_passes(doc.employee, doc.attendance_date):
             frappe.db.set_value("Gate Pass", p.name, "ldh_reduced", 0, update_modified=False)
         frappe.enqueue(
-            "nsa_gatepass.gate_pass.gate_pass_deduction.sync_day_ldh",
+            "nsa_gatepass.nsa_gatepass.gate_pass_deduction.sync_day_ldh",
             queue="short",
             enqueue_after_commit=True,
             employee=doc.employee,

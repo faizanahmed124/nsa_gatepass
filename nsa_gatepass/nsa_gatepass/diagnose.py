@@ -1,11 +1,11 @@
 """Read-only: why is an employee's 'G.P' Additional Salary not on the salary slip?
 
-    bench --site <site> execute nsa_gatepass.gate_pass.diagnose.run --kwargs "{'employee': '1198'}"
+    bench --site <site> execute nsa_gatepass.nsa_gatepass.diagnose.run --kwargs "{'employee': '1198'}"
 """
 
 import frappe
 
-from nsa_gatepass.gate_pass.gate_pass_deduction import SALARY_COMPONENT as COMPONENT
+from nsa_gatepass.nsa_gatepass.gate_pass_deduction import SALARY_COMPONENT as COMPONENT
 
 
 def run(employee):
