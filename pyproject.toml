@@ -1,5 +1,5 @@
 [project]
-name = "gate_pass"
+name = "nsa_gatepass"
 authors = [
     { name = "Faizan", email = "Faizanahmed1295@gmail.com"}
 ]

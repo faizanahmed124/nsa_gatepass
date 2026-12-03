@@ -1,4 +1,4 @@
-app_name = "gate_pass"
+app_name = "nsa_gatepass"
 app_title = "Gate Pass"
 app_publisher = "Faizan"
 app_description = "App for Gate pass and short leave"
@@ -14,24 +14,24 @@ app_license = "mit"
 # Option 1: If your app name is different
 # doc_events = {
 #     "Gate Pass": {
-#         "validate": "gate_pass.gate_pass.gate_pass_deduction.calculate_total_hours"
+#         "validate": "nsa_gatepass.gate_pass.gate_pass_deduction.calculate_total_hours"
 #     }
 # }
 doc_events = {
     "Gate Pass": {
-        "validate": "gate_pass.gate_pass.gate_pass_deduction.calculate_total_hours",
+        "validate": "nsa_gatepass.gate_pass.gate_pass_deduction.calculate_total_hours",
         "on_submit": [
-            "gate_pass.gate_pass.gate_pass_deduction.on_submit",
-            "gate_pass.gate_pass.gate_pass_deduction.sync_additional_salary",
-            "gate_pass.gate_pass.gate_pass_deduction.reduce_less_duty_hours",
+            "nsa_gatepass.gate_pass.gate_pass_deduction.on_submit",
+            "nsa_gatepass.gate_pass.gate_pass_deduction.sync_additional_salary",
+            "nsa_gatepass.gate_pass.gate_pass_deduction.reduce_less_duty_hours",
         ],
         "on_cancel": [
-            "gate_pass.gate_pass.gate_pass_deduction.sync_additional_salary",
-            "gate_pass.gate_pass.gate_pass_deduction.restore_less_duty_hours",
+            "nsa_gatepass.gate_pass.gate_pass_deduction.sync_additional_salary",
+            "nsa_gatepass.gate_pass.gate_pass_deduction.restore_less_duty_hours",
         ],
     },
     "Attendance": {
-        "on_submit": "gate_pass.gate_pass.gate_pass_deduction.apply_gate_pass_to_attendance",
+        "on_submit": "nsa_gatepass.gate_pass.gate_pass_deduction.apply_gate_pass_to_attendance",
     },
 }
 
@@ -45,7 +45,7 @@ doc_events = {
 # # Option 3: Try with full path from apps
 # doc_events = {
 #     "Gate Pass": {
-#         "validate": "gate_pass.gate_pass.gate_pass_deduction.calculate_total_hours"
+#         "validate": "nsa_gatepass.gate_pass.gate_pass_deduction.calculate_total_hours"
 #     }
 # }
 # required_apps = []
@@ -54,10 +54,10 @@ doc_events = {
 # add_to_apps_screen = [
 # 	{
 # 		"name": "gate_pass",
-# 		"logo": "/assets/gate_pass/logo.png",
+# 		"logo": "/assets/nsa_gatepass/logo.png",
 # 		"title": "Gate Pass",
 # 		"route": "/gate_pass",
-# 		"has_permission": "gate_pass.api.permission.has_app_permission"
+# 		"has_permission": "nsa_gatepass.api.permission.has_app_permission"
 # 	}
 # ]
 
@@ -65,12 +65,12 @@ doc_events = {
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/gate_pass/css/gate_pass.css"
-# app_include_js = "/assets/gate_pass/js/gate_pass.js"
+# app_include_css = "/assets/nsa_gatepass/css/gate_pass.css"
+# app_include_js = "/assets/nsa_gatepass/js/gate_pass.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/gate_pass/css/gate_pass.css"
-# web_include_js = "/assets/gate_pass/js/gate_pass.js"
+# web_include_css = "/assets/nsa_gatepass/css/gate_pass.css"
+# web_include_js = "/assets/nsa_gatepass/js/gate_pass.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "gate_pass/public/scss/website"
@@ -115,43 +115,43 @@ doctype_js = {"Gate Pass": "public/js/gate_pass.js"}
 
 # add methods and filters to jinja environment
 # jinja = {
-# 	"methods": "gate_pass.utils.jinja_methods",
-# 	"filters": "gate_pass.utils.jinja_filters"
+# 	"methods": "nsa_gatepass.utils.jinja_methods",
+# 	"filters": "nsa_gatepass.utils.jinja_filters"
 # }
 
 # Installation
 # ------------
 
-# before_install = "gate_pass.install.before_install"
-# after_install = "gate_pass.install.after_install"
+# before_install = "nsa_gatepass.install.before_install"
+# after_install = "nsa_gatepass.install.after_install"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "gate_pass.uninstall.before_uninstall"
-# after_uninstall = "gate_pass.uninstall.after_uninstall"
+# before_uninstall = "nsa_gatepass.uninstall.before_uninstall"
+# after_uninstall = "nsa_gatepass.uninstall.after_uninstall"
 
 # Integration Setup
 # ------------------
 # To set up dependencies/integrations with other apps
 # Name of the app being installed is passed as an argument
 
-# before_app_install = "gate_pass.utils.before_app_install"
-# after_app_install = "gate_pass.utils.after_app_install"
+# before_app_install = "nsa_gatepass.utils.before_app_install"
+# after_app_install = "nsa_gatepass.utils.after_app_install"
 
 # Integration Cleanup
 # -------------------
 # To clean up dependencies/integrations with other apps
 # Name of the app being uninstalled is passed as an argument
 
-# before_app_uninstall = "gate_pass.utils.before_app_uninstall"
-# after_app_uninstall = "gate_pass.utils.after_app_uninstall"
+# before_app_uninstall = "nsa_gatepass.utils.before_app_uninstall"
+# after_app_uninstall = "nsa_gatepass.utils.after_app_uninstall"
 
 # Desk Notifications
 # ------------------
 # See frappe.core.notifications.get_notification_config
 
-# notification_config = "gate_pass.notifications.get_notification_config"
+# notification_config = "nsa_gatepass.notifications.get_notification_config"
 
 # Permissions
 # -----------
@@ -190,39 +190,39 @@ doctype_js = {"Gate Pass": "public/js/gate_pass.js"}
 
 # scheduler_events = {
 # 	"all": [
-# 		"gate_pass.tasks.all"
+# 		"nsa_gatepass.tasks.all"
 # 	],
 # 	"daily": [
-# 		"gate_pass.tasks.daily"
+# 		"nsa_gatepass.tasks.daily"
 # 	],
 # 	"hourly": [
-# 		"gate_pass.tasks.hourly"
+# 		"nsa_gatepass.tasks.hourly"
 # 	],
 # 	"weekly": [
-# 		"gate_pass.tasks.weekly"
+# 		"nsa_gatepass.tasks.weekly"
 # 	],
 # 	"monthly": [
-# 		"gate_pass.tasks.monthly"
+# 		"nsa_gatepass.tasks.monthly"
 # 	],
 # }
 
 # Testing
 # -------
 
-# before_tests = "gate_pass.install.before_tests"
+# before_tests = "nsa_gatepass.install.before_tests"
 
 # Overriding Methods
 # ------------------------------
 #
 # override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "gate_pass.event.get_events"
+# 	"frappe.desk.doctype.event.event.get_events": "nsa_gatepass.event.get_events"
 # }
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
 # override_doctype_dashboards = {
-# 	"Task": "gate_pass.task.get_dashboard_data"
+# 	"Task": "nsa_gatepass.task.get_dashboard_data"
 # }
 
 # exempt linked doctypes from being automatically cancelled
@@ -236,13 +236,13 @@ doctype_js = {"Gate Pass": "public/js/gate_pass.js"}
 
 # Request Events
 # ----------------
-# before_request = ["gate_pass.utils.before_request"]
-# after_request = ["gate_pass.utils.after_request"]
+# before_request = ["nsa_gatepass.utils.before_request"]
+# after_request = ["nsa_gatepass.utils.after_request"]
 
 # Job Events
 # ----------
-# before_job = ["gate_pass.utils.before_job"]
-# after_job = ["gate_pass.utils.after_job"]
+# before_job = ["nsa_gatepass.utils.before_job"]
+# after_job = ["nsa_gatepass.utils.after_job"]
 
 # User Data Protection
 # --------------------
@@ -272,7 +272,7 @@ doctype_js = {"Gate Pass": "public/js/gate_pass.js"}
 # --------------------------------
 
 # auth_hooks = [
-# 	"gate_pass.auth.validate"
+# 	"nsa_gatepass.auth.validate"
 # ]
 
 # Automatically update python controller files with type annotations for this app.

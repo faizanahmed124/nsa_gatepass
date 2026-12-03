@@ -3,7 +3,7 @@ monthly 'G.P' (Deduction-Gate Pass) Additional Salary. Nothing is deleted: gate 
 only updated in place, and an existing Additional Salary is cancelled (not deleted)
 and replaced by one with the new total.
 
-    bench --site <site> execute gate_pass.gate_pass.backfill.run \
+    bench --site <site> execute nsa_gatepass.gate_pass.backfill.run \
         --kwargs "{'from_date': '2026-10-01', 'to_date': '2026-10-31', 'dry_run': 1}"
 
 Run with dry_run 1 first (default), check the output, then dry_run 0.
@@ -12,7 +12,7 @@ Run with dry_run 1 first (default), check the output, then dry_run 0.
 import frappe
 from frappe.utils import cint, cstr, flt
 
-from gate_pass.gate_pass.gate_pass_deduction import (
+from nsa_gatepass.gate_pass.gate_pass_deduction import (
     calculate_deduction_amount,
     get_total_minutes,
     sync_additional_salary,
@@ -64,7 +64,7 @@ def run(from_date="2026-10-01", to_date="2026-10-31", dry_run=1):
 def _stale_rows():
     """Deduction rows of DRAFT slips still carrying the old component name. HRMS would keep them
     and add a second G.P row (double deduction), so they are renamed to G.P before recalculating."""
-    from gate_pass.gate_pass.gate_pass_deduction import LEGACY_COMPONENT
+    from nsa_gatepass.gate_pass.gate_pass_deduction import LEGACY_COMPONENT
 
     return frappe.db.sql_list(
         """select sd.name from `tabSalary Detail` sd join `tabSalary Slip` ss on ss.name = sd.parent
@@ -74,7 +74,7 @@ def _stale_rows():
 
 
 def _rename_stale_rows():
-    from gate_pass.gate_pass.gate_pass_deduction import LEGACY_COMPONENT, SALARY_COMPONENT
+    from nsa_gatepass.gate_pass.gate_pass_deduction import LEGACY_COMPONENT, SALARY_COMPONENT
 
     comp = frappe.db.get_value(
         "Salary Component", SALARY_COMPONENT,
@@ -101,9 +101,9 @@ def fix_component(dry_run=1):
     'Deduction-Gate Pass' (which does not exist on the live site) with an empty type, so HRMS
     skipped them on the salary slip. Move them to the real component 'G.P' (Deduction).
 
-        bench --site <site> execute gate_pass.gate_pass.backfill.fix_component --kwargs "{'dry_run': 1}"
+        bench --site <site> execute nsa_gatepass.gate_pass.backfill.fix_component --kwargs "{'dry_run': 1}"
     """
-    from gate_pass.gate_pass.gate_pass_deduction import LEGACY_COMPONENT, SALARY_COMPONENT, ensure_salary_component
+    from nsa_gatepass.gate_pass.gate_pass_deduction import LEGACY_COMPONENT, SALARY_COMPONENT, ensure_salary_component
 
     dry_run = cint(dry_run)
     print(f"Component {SALARY_COMPONENT} exists:", bool(frappe.db.exists("Salary Component", SALARY_COMPONENT)))
@@ -139,13 +139,13 @@ def refresh_draft_slips(from_date, to_date, dry_run=1):
     """One-off: recalculate the DRAFT salary slips that should carry a gate pass (G.P)
     Additional Salary but were created before it was fixed (slips only pick it up when recalculated).
 
-        bench --site <site> execute gate_pass.gate_pass.backfill.refresh_draft_slips \\
+        bench --site <site> execute nsa_gatepass.gate_pass.backfill.refresh_draft_slips \\
             --kwargs "{'from_date': '2026-10-16', 'to_date': '2026-10-31', 'dry_run': 1}"
     """
     from overtime_in_salary.overtime_in_salary.utils.salary_triggers import auto_recalculate_draft_slips
 
     dry_run = cint(dry_run)
-    from gate_pass.gate_pass.gate_pass_deduction import SALARY_COMPONENT
+    from nsa_gatepass.gate_pass.gate_pass_deduction import SALARY_COMPONENT
 
     employees = frappe.db.sql_list(
         """select distinct employee from `tabAdditional Salary`
@@ -175,7 +175,7 @@ def give_monthly_hours(hours=8, as_on=None, dry_run=1, branches=None):
     Active PERMANENT employees who are NOT allowed overtime and have completed more than 3 months
     since their date of joining. Everyone else is left alone. A negative balance is reset too.
 
-        bench --site <site> execute gate_pass.gate_pass.backfill.give_monthly_hours --kwargs "{'hours': 8, 'dry_run': 1}"
+        bench --site <site> execute nsa_gatepass.gate_pass.backfill.give_monthly_hours --kwargs "{'hours': 8, 'dry_run': 1}"
 
     `branches` (optional list) limits it to those branches, e.g. {'branches': ['MANAGERIAL STAFF', 'PERMANENT STAFF WITHOUT OVERTIME']}.
     """
@@ -250,7 +250,7 @@ def deduct_allowed_hours(from_date="2026-11-01", to_date="2026-11-12", dry_run=1
 
     Each handled gate pass also gets its "Remaining Allowed Hours" (running balance).
 
-        bench --site <site> execute gate_pass.gate_pass.backfill.deduct_allowed_hours \\
+        bench --site <site> execute nsa_gatepass.gate_pass.backfill.deduct_allowed_hours \\
             --kwargs "{'from_date': '2026-11-01', 'to_date': '2026-11-12', 'dry_run': 1}"
 
     Run with dry_run 1 first and check the output, then dry_run 0.
@@ -258,7 +258,7 @@ def deduct_allowed_hours(from_date="2026-11-01", to_date="2026-11-12", dry_run=1
     """
     from frappe.utils import flt
 
-    from gate_pass.gate_pass.gate_pass_deduction import (
+    from nsa_gatepass.gate_pass.gate_pass_deduction import (
         DEDUCTION_FIELDS,
         deducts_allowed_hours,
         get_decimal_hours,
@@ -381,14 +381,14 @@ def recompute_monthly_hours(month_start="2026-11-01", to_date="2026-11-12", mont
     Employees allowed overtime are not touched (they have no monthly allowance); use
     deduct_allowed_hours for them.
 
-        bench --site <site> execute gate_pass.gate_pass.backfill.recompute_monthly_hours \\
+        bench --site <site> execute nsa_gatepass.gate_pass.backfill.recompute_monthly_hours \\
             --kwargs "{'month_start': '2026-11-01', 'to_date': '2026-11-12', 'dry_run': 1}"
 
     Run with dry_run 1 first and check the output, then dry_run 0.
     """
     from frappe.utils import flt
 
-    from gate_pass.gate_pass.gate_pass_deduction import (
+    from nsa_gatepass.gate_pass.gate_pass_deduction import (
         DEDUCTION_FIELDS,
         deducts_allowed_hours,
         get_decimal_hours,
@@ -491,12 +491,12 @@ def reduce_ldh(from_date="2026-11-01", to_date="2026-11-12", dry_run=1):
     employee with more than 3 months of service. Each gate pass records what it covered
     (`LDH Covered`), so running this again changes nothing.
 
-        bench --site <site> execute gate_pass.gate_pass.backfill.reduce_ldh \\
+        bench --site <site> execute nsa_gatepass.gate_pass.backfill.reduce_ldh \\
             --kwargs "{'from_date': '2026-11-01', 'to_date': '2026-11-12', 'dry_run': 1}"
 
     Run with dry_run 1 first and check the output, then dry_run 0.
     """
-    from gate_pass.gate_pass.gate_pass_deduction import (
+    from nsa_gatepass.gate_pass.gate_pass_deduction import (
         _has_ldh_field,
         plan_day_ldh,
         sync_day_ldh,
